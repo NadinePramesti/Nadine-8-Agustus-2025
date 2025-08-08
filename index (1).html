@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width' initial-scale=1.0" />
+    <title>login</title>    
+    <style>
+        body {
+            font-family: Sans-Serif;
+            background-color: #87cefa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .login-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 280px;
+        }
+        
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -5px;
+        }
+    </style>
+</head>
+<body>
+         <div class="login-container" id="loginbox">
+             <h2>login</h2>
+        <input type="text" id="Username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Masukkan password" />
+        <div id="errorMsg" class="error hidden"></div>
+        <button type="submit">Login</button>
+        <button onclick="login()">login</button>
+         </div>
+         
+        <div class="login-container hidden" id="welcomebox">
+          <h2>selamat datang</h2>
+          <p id="welcomeUser"></p>
+          <button onclick="logout ()">logout</button>
+        </div>
+        
+        <script>
+         const user = "Nadine";   
+         conts pass = "220209";
+         
+         if (localstorage.getItem("loginUser")) {
+             showWelcome(localstorage.getItem("loginUser")) ;
+         }
+         
+        function login() {
+         conts uname = document.getElementByld("Username").value.trim();
+         conts pwd = document.getElementByld("password").value.trim();
+         conts errorMsg = document.getElementByld("errorMsg");
+         
+         if (!uname || !pwd) {
+             errorMsg.textContent = "Username dan password wajib diisi.";
+             errorMsg.classList.remove("hidden");
+             return;
+         }
+         
+         if (uname === user && pwd === pass) {
+             localstorage.setltem("loginUser", uname)
+             showWelcome(uname);
+         } else {
+             errorMsg.textContent = "Username atau password salah.";
+             errorMsg.classList.remove("hidden");
+         }
+        }
+        
+        function logout() {
+            localstorage.removeitem("loginUser");
+            document.getElementByld("loginbox").classList.remove("hidden");
+            document.getElementByld("welcomeboxx").classList.add("hidden");
+            document.getElementByld("errorMsg").classList.add("hidden");
+            document.getElementByld("Username").value = "";
+            document.getElementByld("password").value = "";
+        }
+        
+        function showWelcome(name) {
+            document.getElementByld("loginbox").classList.add("hidden");
+            document.getElementByld("welcomebox").classList.remove("hidden");
+            document.getElementByld("welcomeUser").textContent = `Halo, ${name}`;
+        }
+        </script>
+        
+</body>
+</html>
